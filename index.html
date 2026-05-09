@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tapahtumapysäköinti.fi — Vaivaton kamerapysäköinti tapahtumiin</title>
+<meta name="description" content="Tapahtumajärjestäjälle kamerapysäköinti on helppo tapa muuttaa pysäköinti ongelmasta tulonlähteeksi. Hoidamme järjestelmän puolestasi." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f6f7f5;
+    --bg-dark: #0c0f0e;
+    --ink: #0c0f0e;
+    --ink-2: #3b4441;
+    --muted: #6b7570;
+    --line: #e4e7e3;
+    --accent: #00d28b;
+    --accent-2: #00b074;
+    --accent-soft: #d9f7ea;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(12,15,14,.04), 0 8px 32px rgba(12,15,14,.06);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  h1, h2, h3 {
+    font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    margin: 0 0 .4em;
+    font-weight: 700;
+  }
+  h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); font-weight: 800; }
+  h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
+  h3 { font-size: 1.2rem; font-weight: 700; }
+  p  { margin: 0 0 1em; color: var(--ink-2); font-size: 1.05rem; }
+
+  .container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Nav */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.85);
+    backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav__inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 0;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800; font-size: 1.05rem;
+    letter-spacing: -0.01em;
+  }
+  .brand__mark {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--ink);
+    position: relative;
+    display: inline-block;
+  }
+  .brand__mark::before, .brand__mark::after {
+    content: ""; position: absolute;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  .brand__mark::before { left: 6px; top: 6px; width: 16px; height: 3px; }
+  .brand__mark::after  { left: 6px; top: 19px; width: 16px; height: 3px; }
+  .brand small { color: var(--muted); font-weight: 500; font-size: .82rem; }
+
+  .nav__cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px;
+    background: var(--ink); color: #fff;
+    border-radius: 999px;
+    font-weight: 600; font-size: .92rem;
+    transition: transform .2s ease, background .2s ease;
+  }
+  .nav__cta:hover { background: #1a201d; transform: translateY(-1px); }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    padding: clamp(64px, 10vw, 130px) 0 clamp(80px, 12vw, 160px);
+    overflow: hidden;
+    background:
+      radial-gradient(900px 480px at 80% -10%, rgba(0,210,139,.16), transparent 60%),
+      radial-gradient(700px 380px at -10% 110%, rgba(0,210,139,.10), transparent 60%),
+      var(--bg);
+  }
+  .hero__eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px;
+    background: var(--accent-soft);
+    color: var(--accent-2);
+    border-radius: 999px;
+    font-weight: 600; font-size: .85rem;
+    margin-bottom: 22px;
+    letter-spacing: .01em;
+  }
+  .hero__eyebrow::before {
+    content: ""; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 0 4px rgba(0,210,139,.18);
+  }
+  .hero h1 span.acc { color: var(--accent-2); }
+  .hero p.lead {
+    max-width: 640px;
+    font-size: clamp(1.05rem, 1.4vw, 1.22rem);
+    color: var(--ink-2);
+    margin-top: 18px;
+  }
+  .hero__cta-row {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin-top: 32px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 22px;
+    font-weight: 600; font-size: 1rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease, border-color .2s ease;
+  }
+  .btn--primary { background: var(--ink); color: #fff; }
+  .btn--primary:hover { background: #1a201d; transform: translateY(-1px); }
+  .btn--ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn--ghost:hover { border-color: var(--ink); }
+  .btn--accent { background: var(--accent); color: var(--bg-dark); }
+  .btn--accent:hover { background: var(--accent-2); color: #fff; transform: translateY(-1px); }
+  .btn .arr { transition: transform .2s ease; }
+  .btn:hover .arr { transform: translateX(3px); }
+
+  .hero__meta {
+    margin-top: 44px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 760px;
+  }
+  .stat {
+    background: #fff; border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .stat strong {
+    display: block;
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.55rem; font-weight: 800;
+    color: var(--ink); letter-spacing: -.02em;
+  }
+  .stat span { font-size: .92rem; color: var(--muted); }
+
+  /* Section base */
+  section { padding: clamp(64px, 9vw, 110px) 0; }
+  .section__head {
+    max-width: 760px;
+    margin-bottom: 48px;
+  }
+  .section__kicker {
+    display: inline-block;
+    color: var(--accent-2);
+    font-weight: 700; font-size: .82rem;
+    letter-spacing: .14em; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  /* Problem section */
+  .problem { background: var(--bg-soft); }
+  .problem__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .pain {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .pain:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .pain__icon {
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    border-radius: 12px;
+    background: #faecec; color: #b3321e;
+    font-size: 1.3rem; font-weight: 700;
+    margin-bottom: 18px;
+  }
+  .pain h3 { margin-bottom: 8px; }
+  .pain p { margin: 0; color: var(--ink-2); font-size: 1rem; }
+
+  /* Why camera section */
+  .why {
+    background: var(--bg);
+  }
+  .why__layout {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .why__list {
+    list-style: none; padding: 0; margin: 24px 0 0;
+    display: grid; gap: 14px;
+  }
+  .why__list li {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 16px 18px;
+    background: var(--bg-soft);
+    border-radius: 12px;
+  }
+  .why__list .check {
+    flex: 0 0 26px;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--bg-dark);
+    display: grid; place-items: center;
+    font-weight: 800; font-size: .85rem;
+    margin-top: 2px;
+  }
+  .why__list strong { display: block; margin-bottom: 2px; }
+  .why__list p { font-size: .96rem; margin: 0; color: var(--ink-2); }
+
+  .why__visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    border-radius: 22px;
+    overflow: hidden;
+    background:
+      linear-gradient(160deg, #0c0f0e 0%, #142621 100%);
+    color: #fff;
+    padding: 28px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    border: 1px solid #1d2622;
+  }
+  .why__visual::before {
+    content: "";
+    position: absolute; inset: -2px;
+    background:
+      radial-gradient(500px 280px at 90% 10%, rgba(0,210,139,.5), transparent 60%),
+      radial-gradient(420px 240px at 10% 110%, rgba(0,210,139,.25), transparent 60%);
+    pointer-events: none;
+  }
+  .why__visual .tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px;
+    background: rgba(0,210,139,.16);
+    color: var(--accent);
+    border-radius: 999px;
+    font-weight: 600; font-size: .82rem;
+    width: fit-content;
+    position: relative; z-index: 1;
+  }
+  .why__visual .tag::before {
+    content: ""; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(0,210,139,.25);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .55; transform: scale(.85); }
+  }
+  .why__visual .plate {
+    position: relative; z-index: 1;
+    background: #fff; color: #0c0f0e;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: .12em;
+    width: fit-content;
+    box-shadow: 0 12px 30px rgba(0,0,0,.25);
+    margin-top: 24px;
+  }
+  .why__visual .meta {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: auto;
+  }
+  .why__visual .meta div {
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding-top: 14px;
+  }
+  .why__visual .meta strong {
+    display: block;
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.45rem;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .why__visual .meta span { color: rgba(255,255,255,.7); font-size: .88rem; }
+
+  /* How it works */
+  .steps { background: var(--bg-soft); }
+  .steps__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    counter-reset: step;
+  }
+  .step {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+    position: relative;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .step:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--accent); }
+  .step__num {
+    counter-increment: step;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 2.4rem;
+    color: var(--accent-2);
+    line-height: 1;
+    letter-spacing: -.04em;
+    margin-bottom: 12px;
+  }
+  .step__num::before { content: "0" counter(step); }
+  .step h3 { font-size: 1.1rem; margin-bottom: 6px; }
+  .step p { font-size: .96rem; margin: 0; color: var(--ink-2); }
+
+  /* Final CTA */
+  .cta {
+    background: var(--bg-dark);
+    color: #fff;
+    border-radius: 28px;
+    margin: clamp(40px, 6vw, 80px) 24px;
+    padding: clamp(48px, 8vw, 96px) clamp(28px, 6vw, 80px);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(700px 380px at 110% -10%, rgba(0,210,139,.32), transparent 60%),
+      radial-gradient(500px 300px at -10% 110%, rgba(0,210,139,.18), transparent 60%);
+    pointer-events: none;
+  }
+  .cta__inner {
+    position: relative; z-index: 1;
+    max-width: 1100px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .cta h2 { color: #fff; font-size: clamp(2rem, 4vw, 3.2rem); }
+  .cta p { color: rgba(255,255,255,.75); font-size: 1.1rem; max-width: 540px; }
+  .cta__form {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 18px;
+    padding: 24px;
+    backdrop-filter: blur(8px);
+  }
+  .cta__form label {
+    display: block; font-size: .82rem; color: rgba(255,255,255,.7);
+    text-transform: uppercase; letter-spacing: .12em;
+    margin-bottom: 8px;
+  }
+  .cta__form input, .cta__form textarea {
+    width: 100%;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: inherit; font-size: 1rem;
+    margin-bottom: 16px;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .cta__form input:focus, .cta__form textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: rgba(0,210,139,.06);
+  }
+  .cta__form textarea { resize: vertical; min-height: 90px; }
+  .cta__form button {
+    width: 100%;
+    border: none;
+    background: var(--accent);
+    color: var(--bg-dark);
+    font-weight: 700; font-size: 1rem;
+    padding: 14px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .cta__form button:hover { background: #00f0a1; transform: translateY(-1px); }
+  .cta__direct {
+    display: flex; flex-direction: column; gap: 14px;
+    margin-top: 28px;
+  }
+  .cta__direct a {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: #fff; font-weight: 600;
+    border-bottom: 1px solid rgba(255,255,255,.16);
+    padding-bottom: 10px; width: fit-content;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .cta__direct a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* Footer */
+  footer {
+    padding: 36px 0 48px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .9rem;
+  }
+  footer .row {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .why__layout { grid-template-columns: 1fr; gap: 40px; }
+    .why__visual { aspect-ratio: 5/4; max-width: 480px; }
+    .steps__grid { grid-template-columns: repeat(2, 1fr); }
+    .cta__inner { grid-template-columns: 1fr; gap: 32px; }
+    .hero__meta { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .problem__grid { grid-template-columns: 1fr; }
+    .steps__grid { grid-template-columns: 1fr; }
+    .hero__meta { grid-template-columns: 1fr; }
+    .nav__cta { padding: 8px 14px; font-size: .85rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="#" class="brand">
+      <span class="brand__mark" aria-hidden="true"></span>
+      Tapahtumapysäköinti.fi
+      <small>by 6sense Innovations</small>
+    </a>
+    <a href="#yhteys" class="nav__cta">Tilaa tapahtumaasi <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container">
+      <span class="hero__eyebrow">Tapahtumajärjestäjille</span>
+      <h1>Tee tapahtumasi pysäköinnistä<br/><span class="acc">tulonlähde</span>, ei päänvaivaa.</h1>
+      <p class="lead">
+        Kamerapysäköinti hoitaa portin avaamiset, lipunmyynnin ja valvonnan automaattisesti.
+        Sinä keskityt tapahtumaan — me huolehdimme, että jokainen vieras pääsee sisään
+        sujuvasti ja jokainen pysäköintieuro päätyy sinulle.
+      </p>
+      <div class="hero__cta-row">
+        <a href="#yhteys" class="btn btn--primary">Tilaa tapahtumaasi <span class="arr">→</span></a>
+        <a href="#miten" class="btn btn--ghost">Miten se toimii</a>
+      </div>
+
+      <div class="hero__meta">
+        <div class="stat">
+          <strong>0 €</strong>
+          <span>Investointi sinulle — kalusto on meiltä</span>
+        </div>
+        <div class="stat">
+          <strong>&lt; 24 h</strong>
+          <span>Pystytys ennen tapahtumaa</span>
+        </div>
+        <div class="stat">
+          <strong>+€€€</strong>
+          <span>Lisätuloa joka kävijältä</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="problem">
+    <div class="container">
+      <div class="section__head">
+        <span class="section__kicker">Ongelma</span>
+        <h2>Perinteinen tapahtumapysäköinti syö aikaa, rahaa ja vieraan kärsivällisyyden.</h2>
+        <p>Pysäköintiruuhka on tapahtuman ensivaikutelma. Jos se menee pieleen, vieras on
+          jo huonolla tuulella ennen kuin astuu sisään — ja järjestäjä jättää helposti
+          tuhansia euroja keräämättä.</p>
+      </div>
+
+      <div class="problem__grid">
+        <div class="pain">
+          <div class="pain__icon">!</div>
+          <h3>Käteistä, lippuja, jonoja</h3>
+          <p>Manuaalinen lipunmyynti portilla on hidasta. Vieraat jonottavat, henkilökunta
+            stressaa ja käteinen liikkuu hallitsemattomasti.</p>
+        </div>
+        <div class="pain">
+          <div class="pain__icon">!</div>
+          <h3>Vapaamatkustajat ja hävikki</h3>
+          <p>Pysäköintialueelle tullaan ohi valvonnan, maksukuitteja ei tarkasteta ja
+            arvio on, että 20–40 % tuotosta jää saamatta.</p>
+        </div>
+        <div class="pain">
+          <div class="pain__icon">!</div>
+          <h3>Henkilökuntaa joka portille</h3>
+          <p>Jokainen porttihenkilö on palkattu, koulutettu ja työvuorollistettu. Tunti­palkat
+            kasvavat nopeasti tapahtuman katetta syömään.</p>
+        </div>
+        <div class="pain">
+          <div class="pain__icon">!</div>
+          <h3>Sotku ja reklamaatiot jälkikäteen</h3>
+          <p>Kuka maksoi, kuka ei? Mistä kassaero tuli? Selvittelyt jatkuvat vielä päivien
+            päästä, kun pitäisi suunnitella seuraavaa tapahtumaa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="container">
+      <div class="section__head">
+        <span class="section__kicker">Ratkaisu</span>
+        <h2>Kamerapysäköinti on paras tapa hoitaa tapahtuman pysäköinti.</h2>
+        <p>Älykkäät kamerat tunnistavat jokaisen rekisterikilven sekunnissa.
+          Vieras maksaa kännykällä — sinä saat reaaliaikaisen näkymän jokaiseen autoon,
+          maksuun ja euroon.</p>
+      </div>
+
+      <div class="why__layout">
+        <div>
+          <ul class="why__list">
+            <li>
+              <span class="check" aria-hidden="true">✓</span>
+              <div>
+                <strong>Ei jonoja, ei portteja</strong>
+                <p>Vieras ajaa sisään esteettä. Kamera tunnistaa rekisterikilven, lippu
+                  syntyy automaattisesti, maksu hoituu kännykällä.</p>
+              </div>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true">✓</span>
+              <div>
+                <strong>100 % digitaalinen kirjanpito</strong>
+                <p>Jokainen auto, jokainen maksu, jokainen euro on raportilla. Ei käteistä,
+                  ei kassaeroja, ei vapaamatkustajia.</p>
+              </div>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true">✓</span>
+              <div>
+                <strong>Pystytys vuorokaudessa</strong>
+                <p>Siirrettävät kamerat ja itsenäinen virta. Toimii pellolla, parkkipaikalla
+                  tai festarialueella ilman kiinteää infraa.</p>
+              </div>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true">✓</span>
+              <div>
+                <strong>Kustannustehokkain ratkaisu</strong>
+                <p>Et palkkaa porttihenkilökuntaa etkä osta kalustoa. Maksat vain
+                  tapahtuman tuloista — me kannamme riskin.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="why__visual" aria-hidden="true">
+          <span class="tag">LIVE · Tunnistettu</span>
+          <div class="plate">FIN · 6S-2026</div>
+          <div class="meta">
+            <div>
+              <strong>312</strong>
+              <span>autoa sisällä</span>
+            </div>
+            <div>
+              <strong>4&nbsp;820 €</strong>
+              <span>tuottoa tähän mennessä</span>
+            </div>
+            <div>
+              <strong>1.4 s</strong>
+              <span>tunnistusaika</span>
+            </div>
+            <div>
+              <strong>0</strong>
+              <span>henkilökuntaa portilla</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps" id="miten">
+    <div class="container">
+      <div class="section__head">
+        <span class="section__kicker">Näin se toimii</span>
+        <h2>Neljä askelta — meiltä saat avaimet käteen.</h2>
+        <p>Et tarvitse omaa kalustoa, omaa softaa etkä omaa porttihenkilökuntaa.
+          Me hoidamme koko ketjun puolestasi.</p>
+      </div>
+
+      <div class="steps__grid">
+        <article class="step">
+          <div class="step__num"></div>
+          <h3>Tilaat meidät</h3>
+          <p>Kerro tapahtuman päivämäärä, sijainti ja arvioitu kävijämäärä.
+            Saat kiinteän tarjouksen samana päivänä.</p>
+        </article>
+        <article class="step">
+          <div class="step__num"></div>
+          <h3>Pystytämme järjestelmän</h3>
+          <p>Tuomme paikalle siirrettävät kamerat ja maksupisteet, asennamme
+            ja testaamme. Sinulla ei mene tuntiakaan omaa työaikaa.</p>
+        </article>
+        <article class="step">
+          <div class="step__num"></div>
+          <h3>Vieraat pysäköivät vaivatta</h3>
+          <p>Auto tunnistuu portilla, vieras maksaa kännykällä tai sivustolla.
+            Ei lippuja, ei kuitteja, ei jonoja.</p>
+        </article>
+        <article class="step">
+          <div class="step__num"></div>
+          <h3>Tienaat enemmän</h3>
+          <p>Saat reaaliaikaisen raportin ja tilityksen tapahtuman jälkeen.
+            Tyypillisesti 30–50 % enemmän tuottoa kuin manuaalisella mallilla.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="yhteys">
+    <div class="container">
+      <div class="cta">
+        <div class="cta__inner">
+          <div>
+            <h2>Tilaa tapahtumapysäköinti.</h2>
+            <p>Kerro tapahtumastasi muutamalla rivillä. Otamme yhteyttä
+              vuorokauden sisällä ja toimitamme tarjouksen — sitoumuksetta.</p>
+            <div class="cta__direct">
+              <a href="mailto:myynti@6senseinnovations.ai">myynti@6senseinnovations.ai →</a>
+              <a href="tel:+358000000000">+358 0 000 0000 →</a>
+            </div>
+          </div>
+
+          <form class="cta__form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Kiitos — olemme yhteydessä!';">
+            <label for="event">Tapahtuma</label>
+            <input id="event" name="event" type="text" placeholder="Esim. Kesäfestivaali 2026" required />
+
+            <label for="contact">Sähköposti tai puhelin</label>
+            <input id="contact" name="contact" type="text" placeholder="nimi@firma.fi" required />
+
+            <label for="details">Lyhyt kuvaus (vapaaehtoinen)</label>
+            <textarea id="details" name="details" placeholder="Päivämäärä, sijainti, arvioitu kävijämäärä…"></textarea>
+
+            <button type="submit">Pyydä tarjous →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container row">
+    <div>© 2026 6sense Innovations Oy · Tapahtumapysäköinti.fi</div>
+    <div>Helsinki · Tulevaisuuden Pysäköinti</div>
+  </div>
+</footer>
+
+</body>
+</html>
