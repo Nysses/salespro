@@ -806,7 +806,7 @@
     <div class="container">
       <div class="section__head">
         <span class="section__kicker">Vertailu</span>
-        <h2>Perinteinen porttipysäköinti vs. kamerapysäköinti.</h2>
+        <h2>Perinteinen manuaalinen valvonta vs. kamerapysäköinti.</h2>
         <p>Sama tapahtuma, sama parkkialue, sama kävijämäärä — kaksi täysin erilaista
           lopputulosta järjestäjälle ja vieraalle.</p>
       </div>
@@ -815,49 +815,54 @@
         <thead>
           <tr>
             <th scope="col">Ominaisuus</th>
-            <th scope="col">Perinteinen porttipysäköinti</th>
+            <th scope="col">Perinteinen manuaalinen valvonta</th>
             <th scope="col" class="is-highlight">Kamerapysäköinti</th>
           </tr>
         </thead>
         <tbody>
           <tr>
+            <th scope="row">Valvonta</th>
+            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>Ihmissilmä kiertää aluetta, autoja ja maksukuitteja missataan</span></td>
+            <td class="is-highlight"><span class="compare__cell"><span class="ico yes" aria-hidden="true">✓</span>Kamerat tunnistavat jokaisen rekisterikilven automaattisesti</span></td>
+          </tr>
+          <tr>
             <th scope="row">Sisäänpääsy</th>
-            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>Jonotus portilla, lipunmyynti hidastaa</span></td>
-            <td class="is-highlight"><span class="compare__cell"><span class="ico yes" aria-hidden="true">✓</span>Vapaa ajo sisään, kamera tunnistaa kilven sekunnissa</span></td>
+            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>Vieras pysäytetään, lippu tarkistetaan käsin, jonot kasvavat</span></td>
+            <td class="is-highlight"><span class="compare__cell"><span class="ico yes" aria-hidden="true">✓</span>Vapaa ajo sisään, tunnistus alle sekunnissa</span></td>
           </tr>
           <tr>
             <th scope="row">Maksaminen</th>
-            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>Käteinen tai kortti portilla, kuitit irrallaan</span></td>
+            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>Käteinen tai kortti henkilölle, paperilippu kojelaudalle</span></td>
             <td class="is-highlight"><span class="compare__cell"><span class="ico yes" aria-hidden="true">✓</span>Sovelluksella tai verkossa, automaattinen kuitti</span></td>
           </tr>
           <tr>
             <th scope="row">Henkilöstötarve</th>
-            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>2–10 henkilöä per portti per vuoro</span></td>
-            <td class="is-highlight"><span class="compare__cell"><span class="ico yes" aria-hidden="true">✓</span>0 henkilöä portilla, etävalvonta meiltä</span></td>
+            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>Useita kiertäviä valvojia + porttihenkilökunta per vuoro</span></td>
+            <td class="is-highlight"><span class="compare__cell"><span class="ico yes" aria-hidden="true">✓</span>0 henkilöä paikan päällä, etävalvonta meiltä</span></td>
           </tr>
           <tr>
             <th scope="row">Investointi järjestäjälle</th>
-            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>Portit, kassat, henkilöstön palkat etukäteen</span></td>
+            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>Rekrytointi, koulutus, palkat ja työvuorot etukäteen</span></td>
             <td class="is-highlight"><span class="compare__cell"><span class="ico yes" aria-hidden="true">✓</span>0 € — me tuomme kaluston, maksat tuotosta</span></td>
           </tr>
           <tr>
             <th scope="row">Vapaamatkustajat</th>
-            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>20–40 % tuotosta jää keräämättä</span></td>
-            <td class="is-highlight"><span class="compare__cell"><span class="ico yes" aria-hidden="true">✓</span>Jokainen rekisterikilpi tunnistettu ja maksu varmistettu</span></td>
+            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>20–40 % tuotosta jää keräämättä — valvoja ei ehdi joka autolle</span></td>
+            <td class="is-highlight"><span class="compare__cell"><span class="ico yes" aria-hidden="true">✓</span>Jokainen kilpi tunnistettu, jokainen maksu varmistettu</span></td>
           </tr>
           <tr>
             <th scope="row">Pystytysaika</th>
-            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>Päiviä: portit, kassat, koulutus, työvuorot</span></td>
+            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>Päiviä: rekrytointi, briefit, työvuorolistat, ohjeistukset</span></td>
             <td class="is-highlight"><span class="compare__cell"><span class="ico yes" aria-hidden="true">✓</span>Alle 24 h ennen tapahtumaa, ilman kiinteää infraa</span></td>
           </tr>
           <tr>
             <th scope="row">Raportointi</th>
-            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>Käsin laskettu kassayhteenveto jälkikäteen</span></td>
+            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>Käsin laskettu kassayhteenveto, kassaerot ja selvittelyt</span></td>
             <td class="is-highlight"><span class="compare__cell"><span class="ico yes" aria-hidden="true">✓</span>Reaaliaikainen näkymä autoihin, maksuihin ja tuottoon</span></td>
           </tr>
           <tr>
             <th scope="row">Tuotto järjestäjälle</th>
-            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>Hävikki + palkat syövät katteen</span></td>
+            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>Hävikki ja työvoimakustannukset syövät katteen</span></td>
             <td class="is-highlight"><span class="compare__cell"><span class="ico yes" aria-hidden="true">✓</span>Tyypillisesti 30–50 % enemmän tuottoa</span></td>
           </tr>
         </tbody>
@@ -865,39 +870,43 @@
 
       <div class="compare__mobile" aria-hidden="true">
         <div class="compare__card">
-          <h3>Perinteinen porttipysäköinti</h3>
+          <h3>Perinteinen manuaalinen valvonta</h3>
           <dl>
+            <dt>Valvonta</dt>
+            <dd><span class="ico no">✕</span>Ihmissilmä kiertää aluetta, autoja ja maksukuitteja missataan</dd>
             <dt>Sisäänpääsy</dt>
-            <dd><span class="ico no">✕</span>Jonotus portilla, lipunmyynti hidastaa</dd>
+            <dd><span class="ico no">✕</span>Vieras pysäytetään, lippu tarkistetaan käsin, jonot kasvavat</dd>
             <dt>Maksaminen</dt>
-            <dd><span class="ico no">✕</span>Käteinen tai kortti portilla, kuitit irrallaan</dd>
+            <dd><span class="ico no">✕</span>Käteinen tai kortti henkilölle, paperilippu kojelaudalle</dd>
             <dt>Henkilöstötarve</dt>
-            <dd><span class="ico no">✕</span>2–10 henkilöä per portti per vuoro</dd>
+            <dd><span class="ico no">✕</span>Useita kiertäviä valvojia + porttihenkilökunta per vuoro</dd>
             <dt>Investointi järjestäjälle</dt>
-            <dd><span class="ico no">✕</span>Portit, kassat, henkilöstön palkat etukäteen</dd>
+            <dd><span class="ico no">✕</span>Rekrytointi, koulutus, palkat ja työvuorot etukäteen</dd>
             <dt>Vapaamatkustajat</dt>
-            <dd><span class="ico no">✕</span>20–40 % tuotosta jää keräämättä</dd>
+            <dd><span class="ico no">✕</span>20–40 % tuotosta jää keräämättä — valvoja ei ehdi joka autolle</dd>
             <dt>Pystytysaika</dt>
-            <dd><span class="ico no">✕</span>Päiviä: portit, kassat, koulutus, työvuorot</dd>
+            <dd><span class="ico no">✕</span>Päiviä: rekrytointi, briefit, työvuorolistat, ohjeistukset</dd>
             <dt>Raportointi</dt>
-            <dd><span class="ico no">✕</span>Käsin laskettu kassayhteenveto jälkikäteen</dd>
+            <dd><span class="ico no">✕</span>Käsin laskettu kassayhteenveto, kassaerot ja selvittelyt</dd>
             <dt>Tuotto järjestäjälle</dt>
-            <dd><span class="ico no">✕</span>Hävikki + palkat syövät katteen</dd>
+            <dd><span class="ico no">✕</span>Hävikki ja työvoimakustannukset syövät katteen</dd>
           </dl>
         </div>
         <div class="compare__card is-highlight">
           <h3>Kamerapysäköinti</h3>
           <dl>
+            <dt>Valvonta</dt>
+            <dd><span class="ico yes">✓</span>Kamerat tunnistavat jokaisen rekisterikilven automaattisesti</dd>
             <dt>Sisäänpääsy</dt>
-            <dd><span class="ico yes">✓</span>Vapaa ajo sisään, kamera tunnistaa kilven sekunnissa</dd>
+            <dd><span class="ico yes">✓</span>Vapaa ajo sisään, tunnistus alle sekunnissa</dd>
             <dt>Maksaminen</dt>
             <dd><span class="ico yes">✓</span>Sovelluksella tai verkossa, automaattinen kuitti</dd>
             <dt>Henkilöstötarve</dt>
-            <dd><span class="ico yes">✓</span>0 henkilöä portilla, etävalvonta meiltä</dd>
+            <dd><span class="ico yes">✓</span>0 henkilöä paikan päällä, etävalvonta meiltä</dd>
             <dt>Investointi järjestäjälle</dt>
             <dd><span class="ico yes">✓</span>0 € — me tuomme kaluston, maksat tuotosta</dd>
             <dt>Vapaamatkustajat</dt>
-            <dd><span class="ico yes">✓</span>Jokainen rekisterikilpi tunnistettu ja maksu varmistettu</dd>
+            <dd><span class="ico yes">✓</span>Jokainen kilpi tunnistettu, jokainen maksu varmistettu</dd>
             <dt>Pystytysaika</dt>
             <dd><span class="ico yes">✓</span>Alle 24 h ennen tapahtumaa, ilman kiinteää infraa</dd>
             <dt>Raportointi</dt>
