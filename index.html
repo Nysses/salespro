@@ -327,6 +327,141 @@
   }
   .why__visual .meta span { color: rgba(255,255,255,.7); font-size: .88rem; }
 
+  /* Compare table */
+  .compare { background: var(--bg); }
+  .compare__table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    font-size: 1rem;
+  }
+  .compare__table th, .compare__table td {
+    padding: 18px 22px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+  .compare__table thead th {
+    background: var(--bg-soft);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+    letter-spacing: -.01em;
+  }
+  .compare__table thead th.is-highlight {
+    background: #0c0f0e;
+    color: #fff;
+    position: relative;
+  }
+  .compare__table thead th.is-highlight::after {
+    content: "Suositus";
+    display: inline-block;
+    margin-left: 10px;
+    padding: 3px 10px;
+    background: var(--accent);
+    color: var(--bg-dark);
+    border-radius: 999px;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+  .compare__table tbody th {
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--bg-soft);
+    width: 28%;
+  }
+  .compare__table tbody td { color: var(--ink-2); }
+  .compare__table tbody td.is-highlight {
+    background: #f3fbf6;
+    color: var(--ink);
+    font-weight: 500;
+    border-left: 1px solid var(--accent-soft);
+    border-right: 1px solid var(--accent-soft);
+  }
+  .compare__table tbody tr:last-child th,
+  .compare__table tbody tr:last-child td { border-bottom: none; }
+  .compare__cell {
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .compare__cell .ico {
+    flex: 0 0 20px; width: 20px; height: 20px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: .78rem; font-weight: 800;
+    margin-top: 2px;
+  }
+  .compare__cell .ico.yes { background: var(--accent); color: var(--bg-dark); }
+  .compare__cell .ico.no  { background: #fbe1de; color: #b3321e; }
+  .compare__mobile { display: none; }
+
+  @media (max-width: 720px) {
+    .compare__table { display: none; }
+    .compare__mobile {
+      display: grid; gap: 16px;
+    }
+    .compare__card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .compare__card.is-highlight { border-color: var(--accent); }
+    .compare__card h3 {
+      margin: 0; padding: 16px 20px;
+      background: var(--bg-soft);
+      font-size: 1.05rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .compare__card.is-highlight h3 {
+      background: #0c0f0e; color: #fff;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .compare__card.is-highlight h3::after {
+      content: "Suositus";
+      padding: 3px 10px;
+      background: var(--accent);
+      color: var(--bg-dark);
+      border-radius: 999px;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .compare__card dl {
+      margin: 0; padding: 8px 20px 20px;
+    }
+    .compare__card dt {
+      font-size: .78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-top: 14px;
+      font-weight: 600;
+    }
+    .compare__card dd {
+      margin: 4px 0 0;
+      color: var(--ink-2);
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .compare__card dd .ico {
+      flex: 0 0 20px; width: 20px; height: 20px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: .78rem; font-weight: 800;
+      margin-top: 2px;
+    }
+    .compare__card dd .ico.yes { background: var(--accent); color: var(--bg-dark); }
+    .compare__card dd .ico.no  { background: #fbe1de; color: #b3321e; }
+  }
+
   /* How it works */
   .steps { background: var(--bg-soft); }
   .steps__grid {
@@ -609,9 +744,9 @@
             <li>
               <span class="check" aria-hidden="true">✓</span>
               <div>
-                <strong>Ei jonoja, ei portteja</strong>
-                <p>Vieras ajaa sisään esteettä. Kamera tunnistaa rekisterikilven, lippu
-                  syntyy automaattisesti, maksu hoituu kännykällä.</p>
+                <strong>Ei jonoja, ei turhautumista</strong>
+                <p>Vieras ajaa sisään esteettä. Kamera tunnistaa rekisterikilven.
+                  Maksu hoituu sovelluksella tai verkossa.</p>
               </div>
             </li>
             <li>
@@ -662,6 +797,114 @@
               <span>henkilökuntaa portilla</span>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="compare" id="vertailu">
+    <div class="container">
+      <div class="section__head">
+        <span class="section__kicker">Vertailu</span>
+        <h2>Perinteinen porttipysäköinti vs. kamerapysäköinti.</h2>
+        <p>Sama tapahtuma, sama parkkialue, sama kävijämäärä — kaksi täysin erilaista
+          lopputulosta järjestäjälle ja vieraalle.</p>
+      </div>
+
+      <table class="compare__table" aria-describedby="vertailu-otsikko">
+        <thead>
+          <tr>
+            <th scope="col">Ominaisuus</th>
+            <th scope="col">Perinteinen porttipysäköinti</th>
+            <th scope="col" class="is-highlight">Kamerapysäköinti</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Sisäänpääsy</th>
+            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>Jonotus portilla, lipunmyynti hidastaa</span></td>
+            <td class="is-highlight"><span class="compare__cell"><span class="ico yes" aria-hidden="true">✓</span>Vapaa ajo sisään, kamera tunnistaa kilven sekunnissa</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Maksaminen</th>
+            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>Käteinen tai kortti portilla, kuitit irrallaan</span></td>
+            <td class="is-highlight"><span class="compare__cell"><span class="ico yes" aria-hidden="true">✓</span>Sovelluksella tai verkossa, automaattinen kuitti</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Henkilöstötarve</th>
+            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>2–10 henkilöä per portti per vuoro</span></td>
+            <td class="is-highlight"><span class="compare__cell"><span class="ico yes" aria-hidden="true">✓</span>0 henkilöä portilla, etävalvonta meiltä</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Investointi järjestäjälle</th>
+            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>Portit, kassat, henkilöstön palkat etukäteen</span></td>
+            <td class="is-highlight"><span class="compare__cell"><span class="ico yes" aria-hidden="true">✓</span>0 € — me tuomme kaluston, maksat tuotosta</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Vapaamatkustajat</th>
+            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>20–40 % tuotosta jää keräämättä</span></td>
+            <td class="is-highlight"><span class="compare__cell"><span class="ico yes" aria-hidden="true">✓</span>Jokainen rekisterikilpi tunnistettu ja maksu varmistettu</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Pystytysaika</th>
+            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>Päiviä: portit, kassat, koulutus, työvuorot</span></td>
+            <td class="is-highlight"><span class="compare__cell"><span class="ico yes" aria-hidden="true">✓</span>Alle 24 h ennen tapahtumaa, ilman kiinteää infraa</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Raportointi</th>
+            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>Käsin laskettu kassayhteenveto jälkikäteen</span></td>
+            <td class="is-highlight"><span class="compare__cell"><span class="ico yes" aria-hidden="true">✓</span>Reaaliaikainen näkymä autoihin, maksuihin ja tuottoon</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Tuotto järjestäjälle</th>
+            <td><span class="compare__cell"><span class="ico no" aria-hidden="true">✕</span>Hävikki + palkat syövät katteen</span></td>
+            <td class="is-highlight"><span class="compare__cell"><span class="ico yes" aria-hidden="true">✓</span>Tyypillisesti 30–50 % enemmän tuottoa</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="compare__mobile" aria-hidden="true">
+        <div class="compare__card">
+          <h3>Perinteinen porttipysäköinti</h3>
+          <dl>
+            <dt>Sisäänpääsy</dt>
+            <dd><span class="ico no">✕</span>Jonotus portilla, lipunmyynti hidastaa</dd>
+            <dt>Maksaminen</dt>
+            <dd><span class="ico no">✕</span>Käteinen tai kortti portilla, kuitit irrallaan</dd>
+            <dt>Henkilöstötarve</dt>
+            <dd><span class="ico no">✕</span>2–10 henkilöä per portti per vuoro</dd>
+            <dt>Investointi järjestäjälle</dt>
+            <dd><span class="ico no">✕</span>Portit, kassat, henkilöstön palkat etukäteen</dd>
+            <dt>Vapaamatkustajat</dt>
+            <dd><span class="ico no">✕</span>20–40 % tuotosta jää keräämättä</dd>
+            <dt>Pystytysaika</dt>
+            <dd><span class="ico no">✕</span>Päiviä: portit, kassat, koulutus, työvuorot</dd>
+            <dt>Raportointi</dt>
+            <dd><span class="ico no">✕</span>Käsin laskettu kassayhteenveto jälkikäteen</dd>
+            <dt>Tuotto järjestäjälle</dt>
+            <dd><span class="ico no">✕</span>Hävikki + palkat syövät katteen</dd>
+          </dl>
+        </div>
+        <div class="compare__card is-highlight">
+          <h3>Kamerapysäköinti</h3>
+          <dl>
+            <dt>Sisäänpääsy</dt>
+            <dd><span class="ico yes">✓</span>Vapaa ajo sisään, kamera tunnistaa kilven sekunnissa</dd>
+            <dt>Maksaminen</dt>
+            <dd><span class="ico yes">✓</span>Sovelluksella tai verkossa, automaattinen kuitti</dd>
+            <dt>Henkilöstötarve</dt>
+            <dd><span class="ico yes">✓</span>0 henkilöä portilla, etävalvonta meiltä</dd>
+            <dt>Investointi järjestäjälle</dt>
+            <dd><span class="ico yes">✓</span>0 € — me tuomme kaluston, maksat tuotosta</dd>
+            <dt>Vapaamatkustajat</dt>
+            <dd><span class="ico yes">✓</span>Jokainen rekisterikilpi tunnistettu ja maksu varmistettu</dd>
+            <dt>Pystytysaika</dt>
+            <dd><span class="ico yes">✓</span>Alle 24 h ennen tapahtumaa, ilman kiinteää infraa</dd>
+            <dt>Raportointi</dt>
+            <dd><span class="ico yes">✓</span>Reaaliaikainen näkymä autoihin, maksuihin ja tuottoon</dd>
+            <dt>Tuotto järjestäjälle</dt>
+            <dd><span class="ico yes">✓</span>Tyypillisesti 30–50 % enemmän tuottoa</dd>
+          </dl>
         </div>
       </div>
     </div>
